@@ -39,7 +39,7 @@ Cột **Kiểm tra** ghi kết quả rà soát đáp án in/khoanh trong đề c
 
 | Câu | Nội dung | Đáp án trong đề | Kiểm tra |
 |---|---|---|---|
-| 13 | Khi đặt tay đúng, **hai ngón cái** đặt trên phím nào? | Phím F và J | ❌ **SAI.** Hai ngón cái đặt trên **phím cách (Space)**. Phím F và J là chỗ đặt **hai ngón trỏ** (có gờ nổi). Có thể đề in nhầm chữ “ngón trỏ” thành “ngón cái”, nên hỏi lại cô giáo. |
+| 13 | Khi đặt tay đúng, **hai ngón trỏ** đặt trên phím nào? | Phím F và J | ✅ Đúng. Đề in nhầm “ngón cái”; đã xác nhận câu hỏi là **ngón trỏ**. (Hai ngón cái đặt trên phím cách.) |
 | 14 | Hàng phím có F và J gọi là gì? | C. Hàng phím cơ sở | ✅ Đúng |
 | 15 | Kể tên các hàng phím ở khu vực chính | Hàng phím số, trên, cơ sở, dưới, hàng phím chứa dấu cách | ✅ Đúng |
 | 16 | Hàng phím cơ sở nằm giữa hai hàng nào? | C. Hàng phím trên và hàng phím dưới | ✅ Đúng |
@@ -58,4 +58,4 @@ Cột **Kiểm tra** ghi kết quả rà soát đáp án in/khoanh trong đề c
 | 19 | Muốn tìm truyện cổ tích, em tìm ở đâu? | A. Ở giá truyện | ✅ Đúng |
 | 20 | Vì sao nên xếp sách vở gọn gàng, đúng chỗ? | B. Để khi cần thì tìm được nhanh | ✅ Đúng |
 
-**Tổng kết:** 19/20 câu đúng. **Câu 13 sai** (phải là phím cách). Câu 8 nên sửa phần viết tay “camera”.
+**Tổng kết:** 20/20 đáp án đúng. Câu 13 đề in nhầm “ngón cái”, đã xác nhận là “ngón trỏ”. Câu 8 nên sửa phần viết tay “camera”.

@@ -19,9 +19,9 @@ Website ôn tập và kiểm tra **Tin học lớp 3, cuối học kì I (năm h
 
 Nguồn là 2 ảnh chụp đề cương (IMG_6378, IMG_6379), gồm 20 câu thuộc 7 chủ đề. Khi sửa câu hỏi, cập nhật **cả `index.html` và `dap-an.md`**.
 
-- **Câu 13: đề cương in đáp án SAI.** Đề hỏi "hai ngón cái đặt trên phím nào" nhưng ghi đáp án "phím F và J".
-  - Website dạy đáp án đúng là **phím cách (Space)**. Field `note` của câu này giải thích điểm khác biệt so với đề cương.
-  - Nếu cô giáo xác nhận đề định hỏi "ngón trỏ", hãy sửa cả `text` lẫn `check` của câu 13.
+- **Câu 13:** đề cương in nhầm "hai ngón cái". Phụ huynh đã xác nhận câu hỏi đúng là **"hai ngón trỏ đặt trên phím nào?"**, đáp án **phím F và J**.
+  - `check` chấp nhận "F và J", "phím F, phím J", "j f"…
+  - Lời giải thích có nhắc thêm: hai ngón cái đặt trên phím cách.
 - Câu 2: đề in thiếu phương án B. Web đánh lại nhãn A/B/C.
 - Câu 8 và 15 là tự luận. Để tự chấm được, web đổi hình thức:
   - Câu 8: chọn 2 bộ phận khác nhau cùng công dụng tương ứng (dùng `<select>`).
