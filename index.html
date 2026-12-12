@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2563eb">
+<title>Ôn tập Tin học 3 – Cuối học kì I</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<style>
+  :root{
+    --blue:#2563eb; --blue-d:#1d4ed8; --blue-l:#dbeafe;
+    --orange:#f59e0b; --green:#16a34a; --green-l:#dcfce7;
+    --red:#dc2626; --red-l:#fee2e2; --ink:#1e293b; --muted:#64748b;
+    --bg:#eef5ff; --card:#fff; --line:#cbd5e1;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px;line-height:1.5;color:var(--ink);background:var(--bg);
+    padding-bottom:env(safe-area-inset-bottom)}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;
+    padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:var(--blue);color:#fff}
+  .top .brand{flex:1;font-weight:700;font-size:17px}
+  .top button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;padding:8px 14px;font-size:16px}
+  .top button:hover{background:rgba(255,255,255,.3)}
+  main{max-width:780px;margin:0 auto;padding:20px 16px 40px}
+  .hidden{display:none!important}
+  .muted{color:var(--muted)}
+
+  /* Home */
+  .hero{text-align:center;padding:12px 0 8px}
+  .hero .emoji{font-size:56px}
+  .hero h1{margin:6px 0;font-size:30px;line-height:1.25}
+  .hero h1 span{color:var(--blue);font-size:24px}
+  .name{display:block;margin:18px auto 6px;max-width:460px;font-weight:600}
+  .name input{display:block;width:100%;margin-top:6px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:18px}
+  .name input:focus,.txt:focus,select:focus{outline:none;border-color:var(--blue)}
+  .menu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 14px}
+  @media (max-width:560px){.menu{grid-template-columns:1fr}}
+  .big{border:0;border-radius:20px;padding:24px 20px;text-align:left;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .08s}
+  .big:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+  .big b{display:block;font-size:24px;margin-bottom:6px}
+  .big small{font-size:16px;opacity:.95}
+  .big.study{background:linear-gradient(135deg,#22c55e,#15803d)}
+  .big.test{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+  .check{display:flex;gap:10px;align-items:center;justify-content:center;font-size:16px;color:var(--muted)}
+  .check input{width:22px;height:22px}
+  .best{text-align:center;background:#fff7e6;border:2px solid #fde68a;border-radius:14px;padding:10px;margin-top:18px}
+  .topics{margin-top:24px;background:#fff;border-radius:16px;padding:14px 18px}
+  .topics h3{margin:0 0 6px;font-size:18px}
+  .topics ol{margin:0;padding-left:22px;color:var(--muted);font-size:16px}
+
+  /* Chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+  .chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  /* Card */
+  .card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 2px 10px rgba(30,64,175,.08)}
+  .qhead{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+  .topic{background:var(--blue-l);color:var(--blue-d);border-radius:8px;padding:2px 10px;font-weight:600}
+  .qtext{font-size:22px;margin:8px 0 16px;line-height:1.4}
+  .qn{color:var(--blue)}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f8fafc;border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px}
+  .opt:hover{border-color:#93c5fd}
+  .opt .letter{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e2e8f0;font-weight:700}
+  .opt.sel{border-color:var(--blue);background:var(--blue-l)}
+  .opt.sel .letter{background:var(--blue);color:#fff}
+  .opt.right{border-color:var(--green);background:var(--green-l)}
+  .opt.right .letter{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-l)}
+  .opt.wrong .letter{background:var(--red);color:#fff}
+  .opt.missed{border-style:dashed;border-color:var(--green)}
+  .opt[disabled]{cursor:default}
+  .multi .opt .letter{border-radius:8px}
+  .txt{width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;font-size:20px;background:#f8fafc}
+  .txt.right{border-color:var(--green);background:var(--green-l)}
+  .txt.wrong{border-color:var(--red);background:var(--red-l)}
+  .hint{font-size:16px;color:var(--muted);margin:10px 0 0}
+  .mrow{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-bottom:12px;padding:12px;border:2px solid var(--line);border-radius:14px;background:#f8fafc}
+  .mrow label{font-size:14px;color:var(--muted);font-weight:600}
+  .mrow select{display:block;width:100%;margin-top:4px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:17px}
+  .mrow.right{border-color:var(--green);background:var(--green-l)}
+  .mrow.wrong{border-color:var(--red);background:var(--red-l)}
+  @media (max-width:560px){.mrow{grid-template-columns:1fr}}
+
+  .fb{margin-top:16px;border-radius:14px;padding:14px 16px;font-size:17px}
+  .fb.ok{background:var(--green-l);border:2px solid #86efac}
+  .fb.no{background:var(--red-l);border:2px solid #fca5a5}
+  .fb b.t{font-size:19px}
+  .fb p{margin:6px 0 0}
+  .note{margin-top:8px;padding:8px 12px;background:#fff7e6;border-left:4px solid var(--orange);border-radius:8px;font-size:15px}
+
+  .nav{display:flex;gap:10px;margin-top:16px}
+  .btn{border:0;border-radius:14px;padding:14px 18px;font-weight:700;font-size:17px;min-height:52px}
+  .btn.primary{background:var(--blue);color:#fff;flex:1}
+  .btn.primary:hover{background:var(--blue-d)}
+  .btn.ghost{background:#fff;border:2px solid var(--line)}
+  .btn.green{background:var(--green);color:#fff}
+  .btn.orange{background:var(--orange);color:#fff}
+  .btn[disabled]{opacity:.4;cursor:default}
+
+  /* Test */
+  .prog{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:15px;color:var(--muted)}
+  .bar{flex:1;height:12px;background:#dbe3ee;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .2s}
+  .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:18px}
+  @media (max-width:480px){.grid{grid-template-columns:repeat(5,1fr)}}
+  .grid button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;font-weight:700;font-size:16px}
+  .grid button.done{background:var(--blue-l);border-color:#93c5fd;color:var(--blue-d)}
+  .grid button.cur{outline:3px solid var(--orange);outline-offset:1px}
+  .grid button.right{background:var(--green-l);border-color:var(--green);color:var(--green)}
+  .grid button.wrong{background:var(--red-l);border-color:var(--red);color:var(--red)}
+
+  /* Result */
+  .score{text-align:center;padding:10px 0}
+  .ring{width:170px;height:170px;border-radius:50%;margin:8px auto;display:grid;place-items:center;
+    background:conic-gradient(var(--c) calc(var(--p)*1%), #e2e8f0 0)}
+  .ring div{width:136px;height:136px;border-radius:50%;background:#fff;display:grid;place-items:center;align-content:center}
+  .ring b{font-size:44px;line-height:1}
+  .ring small{color:var(--muted);font-size:15px}
+  .msg{font-size:24px;font-weight:800;margin:8px 0 2px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+  .review{display:grid;gap:14px;margin-top:10px}
+  .review .card{border-left:6px solid var(--green)}
+  .review .card.bad{border-left-color:var(--red)}
+  .review .qtext{font-size:19px}
+
+  /* Stats */
+  .statsBtn{display:block;width:100%;margin-top:14px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:600px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:#fff;border-radius:16px;padding:14px 10px;text-align:center;box-shadow:0 2px 10px rgba(30,64,175,.08)}
+  .stat b{display:block;font-size:32px;color:var(--blue);line-height:1.1}
+  .stat span{font-size:14px;color:var(--muted)}
+  .stat.gold{background:#fff7e6;border:2px solid #fde68a}
+  .stat.gold b{color:#b45309}
+  .chart{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:4px;border-bottom:2px solid var(--line)}
+  .chart .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;max-width:56px}
+  .chart .col small{font-size:13px;font-weight:700;color:var(--muted)}
+  .chart .col i{display:block;width:100%;border-radius:8px 8px 0 0}
+  .hard{display:grid;gap:12px}
+  .hrow{display:grid;grid-template-columns:1fr 150px;gap:4px 12px;align-items:center;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
+  .htext{grid-column:1/-1;font-size:16px}
+  .hbar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+  .hbar i{display:block;height:100%;background:var(--red);border-radius:99px}
+  .hnum{font-size:14px;color:var(--red);font-weight:600;text-align:right}
+  .hist{width:100%;border-collapse:collapse;font-size:15px}
+  .hist th,.hist td{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:left}
+  .hist th{color:var(--muted);font-weight:600}
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;z-index:50;padding:20px}
+  .modal .box{background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center}
+  .modal .row{display:flex;gap:10px;margin-top:14px}
+  .modal .row .btn{flex:1}
+  @media print{.top,.actions,.chips{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button id="homeBtn" aria-label="Về trang chủ">🏠</button>
+  <div class="brand">Tin học 3 · Ôn tập học kì I</div>
+  <button id="submitTop" class="hidden">Nộp bài</button>
+</header>
+<main id="app"></main>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="box">
+    <p id="modalText" style="font-size:19px;margin:0"></p>
+    <div class="row">
+      <button id="modalNo" class="btn ghost">Làm tiếp</button>
+      <button id="modalYes" class="btn primary">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================== DỮ LIỆU CÂU HỎI ===================== */
+const TOPICS = [
+  "CĐ 1. Thông tin và quyết định",
+  "CĐ 2. Xử lí thông tin",
+  "CĐ 3. Máy tính và em",
+  "CĐ 4. Làm việc với máy tính",
+  "CĐ 5. Sử dụng bàn phím",
+  "CĐ 6. Khám phá thông tin trên Internet",
+  "CĐ 7. Sắp xếp để dễ tìm"
+];
+
+const PARTS = {
+  manhinh: { name: "Màn hình", use: "Hiện ra chữ, hình ảnh cho em xem" },
+  banphim: { name: "Bàn phím", use: "Gõ chữ, gõ số (nhập văn bản) vào máy tính" },
+  chuot:   { name: "Chuột",    use: "Điều khiển máy tính: chọn, di chuyển, nháy chuột" },
+  loa:     { name: "Loa",      use: "Phát ra âm thanh" },
+  thanmay: { name: "Thân máy", use: "Chứa các bộ phận xử lí thông tin của máy tính" }
+};
+const USE_ORDER = ["loa", "chuot", "manhinh", "thanmay", "banphim"];
+
+const Q = [
+  { id:1, t:0, type:"mc", text:"Tiếng trống trường là thông tin dạng nào?",
+    opts:["Chữ","Hình ảnh","Âm thanh"], ans:2,
+    exp:"Tiếng trống em nghe bằng tai, nên đó là thông tin dạng âm thanh." },
+  { id:2, t:0, type:"mc", text:"Ba dạng thông tin hay gặp là những dạng nào?",
+    opts:["Hình ảnh, nóng, lạnh","Chữ, âm thanh, hình ảnh","Âm thanh, mùi hương, màu đất"], ans:1,
+    exp:"Ba dạng thông tin thường gặp là chữ, âm thanh và hình ảnh." },
+  { id:3, t:1, type:"mc", text:"Vật nào dưới đây tự nhận thông tin để quyết định hành động?",
+    opts:["Cánh cửa gỗ ở lớp học","Chiếc ghế nhựa trong nhà","Cửa tự động ở siêu thị"], ans:2,
+    exp:"Cửa tự động có cảm biến: nhận biết có người đến gần rồi tự mở cửa." },
+  { id:4, t:1, type:"mc", text:"Máy điều hoà nhận lệnh từ chiếc điều khiển rồi làm mát căn phòng. Máy điều hoà làm việc theo thứ tự nào dưới đây?",
+    opts:["Nhận lệnh → xử lí → làm mát","Làm mát → nhận lệnh → xử lí","Xử lí → làm mát → nhận lệnh"], ans:0,
+    exp:"Máy phải nhận lệnh trước, xử lí lệnh, rồi mới làm mát." },
+  { id:5, t:2, type:"mc", text:"Bộ phận nào của máy tính hiện ra chữ và hình ảnh cho em xem?",
+    opts:["Màn hình","Bàn phím","Chuột"], ans:0,
+    exp:"Màn hình hiện ra chữ và hình ảnh. Bàn phím và chuột dùng để ra lệnh cho máy tính." },
+  { id:6, t:2, type:"mc", text:"Loại máy tính nào có màn hình và bàn phím gắn liền, gập lại được, dễ mang đi?",
+    opts:["Máy tính để bàn","Máy tính xách tay","Máy tính bảng"], ans:1,
+    exp:"Máy tính xách tay (laptop) có màn hình và bàn phím gắn liền, gập lại được. Máy tính bảng không có bàn phím gắn liền." },
+  { id:7, t:2, type:"text", text:"Bộ phận nào của máy tính phát ra âm thanh? (Viết 1 chữ.)",
+    answer:"Loa", check:s => /\bloa\b/.test(s),
+    exp:"Loa là bộ phận phát ra âm thanh." },
+  { id:8, t:2, type:"match", text:"Em hãy kể tên hai bộ phận của máy tính để bàn và nêu ngắn gọn công dụng của mỗi bộ phận đó.",
+    hint:"Chọn 2 bộ phận khác nhau, rồi chọn đúng công dụng của từng bộ phận.",
+    exp:"Màn hình: hiện thông tin. Bàn phím: nhập văn bản. Chuột: điều khiển, chọn. Loa: phát âm thanh. Thân máy: chứa bộ phận xử lí." },
+  { id:9, t:3, type:"mc", text:"Khi làm việc với máy tính, em nên ngồi thế nào?",
+    opts:["Nằm nghiêng người trên ghế để xem","Lưng thẳng, mắt nhìn thẳng màn hình","Gác chân lên bàn, lưng tựa ra sau"], ans:1,
+    exp:"Ngồi lưng thẳng, mắt nhìn thẳng màn hình để không đau lưng, mỏi mắt." },
+  { id:10, t:3, type:"mc", text:"Khi ngồi làm việc với máy tính, mắt em nên cách màn hình khoảng bao nhiêu?",
+    opts:["Từ 5 cm đến 10 cm","Từ 15 cm đến 20 cm","Từ 50 cm đến 80 cm"], ans:2,
+    exp:"Mắt nên cách màn hình từ 50 cm đến 80 cm, khoảng một sải tay." },
+  { id:11, t:3, type:"text", text:"Khi dùng máy tính, cứ sau khoảng bao nhiêu phút em nên nghỉ ngơi một lúc? (Viết 1 số.)",
+    answer:"30 phút", inputmode:"numeric", check:s => /\b30\b/.test(s) || /ba muoi/.test(s),
+    exp:"Cứ khoảng 30 phút em nên nghỉ ngơi, đứng dậy vận động và cho mắt nghỉ." },
+  { id:12, t:3, type:"mc", text:"Cách tắt máy tính nào dưới đây là đúng?",
+    opts:["Rút phích cắm điện ra khỏi ổ","Chọn Start → Power → Shut down","Nhấn giữ nút nguồn thật lâu"], ans:1,
+    exp:"Tắt máy đúng cách: Start → Power → Shut down. Rút điện hay giữ nút nguồn có thể làm hỏng máy." },
+  { id:13, t:4, type:"text", text:"Khi đặt tay đúng để gõ bàn phím, hai ngón cái đặt trên phím nào? (Viết tên phím.)",
+    answer:"Phím cách (Space)", check:s => /cach|space/.test(s),
+    exp:"Hai ngón cái đặt trên phím cách (phím dài nhất). Phím F và J là chỗ đặt hai ngón trỏ, có gờ nổi để nhận biết.",
+    note:"Đề cương in đáp án “phím F và J”. Đó là vị trí của <b>hai ngón trỏ</b>; <b>hai ngón cái</b> đặt trên <b>phím cách</b>." },
+  { id:14, t:4, type:"mc", text:"Hàng phím có hai phím F và J được gọi là hàng phím gì?",
+    opts:["Hàng phím trên","Hàng phím dưới","Hàng phím cơ sở"], ans:2,
+    exp:"Hàng phím cơ sở chứa phím F và J (có gờ nổi)." },
+  { id:15, t:4, type:"multi", text:"Kể tên các hàng phím ở khu vực chính của bàn phím.",
+    hint:"Chọn TẤT CẢ các hàng phím đúng (có 5 hàng).",
+    opts:["Hàng phím số","Hàng phím trên","Hàng phím mũi tên","Hàng phím cơ sở","Hàng phím dưới","Hàng phím chức năng (F1 – F12)","Hàng phím chứa dấu cách"],
+    ans:[0,1,3,4,6],
+    exp:"Khu vực chính có 5 hàng: hàng phím số, hàng phím trên, hàng phím cơ sở, hàng phím dưới, hàng phím chứa dấu cách." },
+  { id:16, t:4, type:"mc", text:"Trong khu vực chính của bàn phím, hàng phím cơ sở nằm giữa hai hàng phím nào?",
+    opts:["Hàng phím dưới và hàng có phím cách","Hàng phím số và hàng phím trên","Hàng phím trên và hàng phím dưới"], ans:2,
+    exp:"Thứ tự từ trên xuống: số, trên, CƠ SỞ, dưới, phím cách. Hàng cơ sở nằm giữa hàng trên và hàng dưới." },
+  { id:17, t:5, type:"mc", text:"Nội dung nào là chương trình giải trí em có thể xem khi truy cập Internet?",
+    opts:["Bản tin thời sự buổi tối","Bản tin dự báo thời tiết","Phim hoạt hình thiếu nhi"], ans:2,
+    exp:"Phim hoạt hình thiếu nhi là chương trình giải trí. Thời sự và dự báo thời tiết là tin tức." },
+  { id:18, t:5, type:"mc", text:"Vì sao em nên dùng Internet khi được bố mẹ, thầy cô cho phép và hướng dẫn?",
+    opts:["Vì Internet chỉ có tin tức cho người lớn","Vì có thông tin không phù hợp với em","Vì trên Internet không có phim hoạt hình"], ans:1,
+    exp:"Trên Internet có những thông tin không phù hợp với trẻ em, nên cần người lớn hướng dẫn." },
+  { id:19, t:6, type:"mc", text:"Thư viện xếp sách theo từng giá: giá truyện, giá sách khoa học, giá từ điển. Muốn tìm truyện cổ tích, em tìm ở đâu?",
+    opts:["Ở giá truyện","Ở giá từ điển","Ở giá sách khoa học"], ans:0,
+    exp:"Truyện cổ tích là truyện, nên tìm ở giá truyện." },
+  { id:20, t:6, type:"mc", text:"Vì sao nên xếp sách vở gọn gàng, đúng chỗ?",
+    opts:["Để sách vở nặng hơn","Để khi cần thì tìm được nhanh","Để có thêm nhiều sách"], ans:1,
+    exp:"Sắp xếp gọn gàng, đúng chỗ giúp em tìm đồ nhanh khi cần." }
+];
+
+/* ===================== TIỆN ÍCH ===================== */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const byId = id => Q.find(q => q.id === id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/\s+/g, " ").trim();
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = n => (Math.round(n * 10) / 10).toString().replace(".", ",");
+const LETTERS = "ABCDEFGH";
+
+function isAnswered(q, a) {
+  if (a === undefined || a === null) return false;
+  if (q.type === "text") return norm(a) !== "";
+  if (q.type === "multi") return a.length > 0;
+  if (q.type === "match") return a.some(r => r.p || r.u);
+  return true;
+}
+function isCorrect(q, a) {
+  if (!isAnswered(q, a)) return false;
+  if (q.type === "mc") return a === q.ans;
+  if (q.type === "text") return q.check(norm(a));
+  if (q.type === "multi") return a.length === q.ans.length && q.ans.every(i => a.includes(i));
+  if (q.type === "match") return a.length === 2 && a.every(r => r.p && r.u === r.p) && a[0].p !== a[1].p;
+  return false;
+}
+function correctText(q) {
+  if (q.type === "mc") return q.opts[q.ans];
+  if (q.type === "text") return q.answer;
+  if (q.type === "multi") return q.ans.map(i => q.opts[i]).join("; ");
+  if (q.type === "match") return "Ví dụ: Màn hình: hiện ra chữ, hình ảnh. Bàn phím: gõ chữ, số. (Chuột, Loa, Thân máy cũng đúng nếu chọn đúng công dụng.)";
+}
+
+/* ============ VẼ PHẦN TRẢ LỜI (dùng chung cho Ôn tập / Kiểm tra / Xem lại) ============ */
+// opt: { store, perm, locked, reveal, onChange }
+function renderBody(q, el, opt) {
+  const { store, perm, locked, reveal, onChange } = opt;
+  const a = store[q.id];
+  const redraw = () => renderBody(q, el, opt);
+
+  if (q.type === "mc" || q.type === "multi") {
+    const order = perm || q.opts.map((_, i) => i);
+    const multi = q.type === "multi";
+    el.innerHTML = (q.hint ? `<p class="hint" style="margin:0 0 10px">💡 ${q.hint}</p>` : "") +
+      `<div class="opts ${multi ? "multi" : ""}">` + order.map((oi, k) => {
+        const sel = multi ? (a || []).includes(oi) : a === oi;
+        const good = multi ? q.ans.includes(oi) : q.ans === oi;
+        let cls = sel ? "sel" : "";
+        if (reveal) cls = good ? (sel ? "right" : (multi ? "missed" : "right")) : (sel ? "wrong" : "");
+        const mark = multi ? (sel ? "✓" : "") : LETTERS[k];
+        return `<button class="opt ${cls}" data-i="${oi}" ${locked ? "disabled" : ""}><span class="letter">${mark}</span><span>${esc(q.opts[oi])}</span></button>`;
+      }).join("") + `</div>`;
+    if (!locked) el.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      const oi = +b.dataset.i;
+      if (multi) {
+        const cur = new Set(store[q.id] || []);
+        cur.has(oi) ? cur.delete(oi) : cur.add(oi);
+        store[q.id] = [...cur];
+      } else store[q.id] = oi;
+      redraw(); onChange && onChange();
+    });
+  }
+
+  else if (q.type === "text") {
+    const cls = reveal ? (isCorrect(q, a) ? "right" : "wrong") : "";
+    el.innerHTML = `<input class="txt ${cls}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+        ${q.inputmode ? `inputmode="${q.inputmode}"` : ""} placeholder="Em gõ câu trả lời vào đây…"
+        value="${esc(a || "")}" ${locked ? "disabled" : ""}>`;
+    const inp = el.querySelector("input");
+    if (!locked) {
+      inp.oninput = () => { store[q.id] = inp.value; onChange && onChange(); };
+      inp.onkeydown = e => { if (e.key === "Enter" && opt.onEnter) { inp.blur(); opt.onEnter(); } };
+    }
+  }
+
+  else if (q.type === "match") {
+    const rows = a || [{ p: "", u: "" }, { p: "", u: "" }];
+    if (!a) store[q.id] = rows;
+    const dup = rows[0].p && rows[0].p === rows[1].p;
+    el.innerHTML = `<p class="hint" style="margin:0 0 10px">💡 ${q.hint}</p>` + rows.map((r, i) => {
+      let cls = "";
+      if (reveal) cls = (r.p && r.u === r.p && !(i === 1 && dup)) ? "right" : "wrong";
+      return `<div class="mrow ${cls}">
+        <label>Bộ phận ${i + 1}
+          <select data-r="${i}" data-k="p" ${locked ? "disabled" : ""}>
+            <option value="">– Chọn bộ phận –</option>
+            ${Object.entries(PARTS).map(([k, v]) => `<option value="${k}" ${r.p === k ? "selected" : ""}>${v.name}</option>`).join("")}
+          </select></label>
+        <label>Công dụng
+          <select data-r="${i}" data-k="u" ${locked ? "disabled" : ""}>
+            <option value="">– Chọn công dụng –</option>
+            ${USE_ORDER.map(k => `<option value="${k}" ${r.u === k ? "selected" : ""}>${PARTS[k].use}</option>`).join("")}
+          </select></label>
+      </div>`;
+    }).join("");
+    if (!locked) el.querySelectorAll("select").forEach(s => s.onchange = () => {
+      store[q.id][+s.dataset.r][s.dataset.k] = s.value;
+      onChange && onChange();
+    });
+  }
+}
+
+function feedbackHTML(q, a) {
+  const ok = isCorrect(q, a);
+  return `<div class="fb ${ok ? "ok" : "no"}">
+    <b class="t">${ok ? "🎉 Đúng rồi!" : (isAnswered(q, a) ? "😕 Chưa đúng" : "⏳ Em chưa trả lời")}</b>
+    ${ok ? "" : `<p><b>Đáp án:</b> ${esc(correctText(q))}</p>`}
+    <p>📘 ${esc(q.exp)}</p>
+    ${q.note ? `<div class="note">⚠️ ${q.note}</div>` : ""}
+  </div>`;
+}
+
+/* ===================== MÀN HÌNH CHÍNH ===================== */
+let S = {};
+const topSubmit = $("#submitTop");
+
+function getBest() { try { return JSON.parse(localStorage.getItem("th3-best")); } catch { return null; } }
+
+function home() {
+  S = { screen: "home" };
+  topSubmit.classList.add("hidden");
+  const best = getBest();
+  app.innerHTML = `
+    <section class="hero">
+      <div class="emoji">💻📚</div>
+      <h1>Ôn tập cuối học kì I<br><span>Môn Tin học – Lớp 3</span></h1>
+      <p class="muted" style="margin:4px 0">20 câu hỏi · 7 chủ đề</p>
+    </section>
+    <label class="name">Tên của em
+      <input id="name" maxlength="40" value="${esc(localStorage.getItem("th3-name") || "")}" placeholder="Nhập tên (không bắt buộc)">
+    </label>
+    <div class="menu">
+      <button class="big study" id="goStudy"><b>📖 Ôn tập</b><small>Làm từng câu, xem đáp án và lời giải thích ngay</small></button>
+      <button class="big test" id="goTest"><b>📝 Làm bài kiểm tra</b><small>Làm đủ 20 câu, nộp bài để chấm điểm (thang 10)</small></button>
+    </div>
+    <label class="check"><input type="checkbox" id="shuf" ${localStorage.getItem("th3-shuf") === "0" ? "" : "checked"}> Đảo thứ tự câu hỏi và đáp án khi kiểm tra</label>
+    ${best ? `<p class="best">🏆 Điểm cao nhất: <b>${fmt(best.score)}/10</b>${best.name ? " · " + esc(best.name) : ""} · ${esc(best.date)}</p>` : ""}
+    ${(() => { const st = loadStats(), n = st.attempts.length, p = st.attempts.filter(a => a.right === a.total).length;
+      return `<button class="btn ghost statsBtn" id="goStats">📊 Thống kê${n ? ` · đã làm ${n} lần · đúng hết ${p} lần` : ""}</button>`; })()}
+    <div class="topics"><h3>Các chủ đề</h3><ol>${TOPICS.map(t => `<li>${t.replace(/^CĐ \d+\. /, "")}</li>`).join("")}</ol></div>`;
+  const nameInp = $("#name");
+  nameInp.oninput = () => localStorage.setItem("th3-name", nameInp.value.trim());
+  $("#shuf").onchange = e => localStorage.setItem("th3-shuf", e.target.checked ? "1" : "0");
+  $("#goStudy").onclick = () => startStudy();
+  $("#goTest").onclick = () => startTest($("#shuf").checked);
+  $("#goStats").onclick = showStats;
+  window.scrollTo(0, 0);
+}
+
+/* ===================== ÔN TẬP ===================== */
+function startStudy(customIds) {
+  S = { screen: "study", custom: customIds || null, filter: customIds ? "custom" : "all", i: 0, ans: {}, checked: {} };
+  topSubmit.classList.add("hidden");
+  renderStudy();
+}
+function studyIds() {
+  if (S.filter === "custom") return S.custom;
+  if (S.filter === "all") return Q.map(q => q.id);
+  return Q.filter(q => q.t === S.filter).map(q => q.id);
+}
+function renderStudy() {
+  const ids = studyIds();
+  const q = byId(ids[S.i]);
+  const chips = [
+    ...(S.custom ? [["custom", `❗ Cần ôn (${S.custom.length})`]] : []),
+    ["all", "Tất cả"],
+    ...TOPICS.map((t, i) => [i, `CĐ ${i + 1}`])
+  ];
+  app.innerHTML = `
+    <div class="chips">${chips.map(([k, l]) => `<button class="chip ${S.filter === k ? "on" : ""}" data-k="${k}">${l}</button>`).join("")}</div>
+    <div class="card">
+      <div class="qhead"><span class="topic">${TOPICS[q.t]}</span><span>Câu ${S.i + 1}/${ids.length}</span></div>
+      <h2 class="qtext"><span class="qn">Câu ${q.id}.</span> ${esc(q.text)}</h2>
+      <div id="body"></div>
+      <div id="fb"></div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" id="prev" ${S.i === 0 ? "disabled" : ""}>←</button>
+      <button class="btn primary" id="check">${S.checked[q.id] ? "Làm lại câu này" : "Kiểm tra"}</button>
+      <button class="btn ghost" id="next" ${S.i === ids.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+    </div>`;
+  app.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    const k = c.dataset.k; S.filter = (k === "all" || k === "custom") ? k : +k; S.i = 0; renderStudy();
+  });
+  const checked = !!S.checked[q.id];
+  const doCheck = () => { S.checked[q.id] = true; renderStudy(); };
+  renderBody(q, $("#body"), { store: S.ans, locked: checked, reveal: checked, onEnter: doCheck });
+  if (checked) $("#fb").innerHTML = feedbackHTML(q, S.ans[q.id]);
+  $("#check").onclick = () => {
+    if (checked) { delete S.checked[q.id]; delete S.ans[q.id]; renderStudy(); } else doCheck();
+  };
+  $("#prev").onclick = () => { S.i--; renderStudy(); };
+  $("#next").onclick = () => { S.i++; renderStudy(); };
+}
+
+/* ===================== KIỂM TRA ===================== */
+function startTest(shuf) {
+  const ids = Q.map(q => q.id);
+  if (shuf) shuffle(ids);
+  const perms = {};
+  Q.forEach(q => { if (q.opts) { const p = q.opts.map((_, i) => i); perms[q.id] = shuf ? shuffle(p) : p; } });
+  S = { screen: "test", ids, perms, i: 0, ans: {}, start: Date.now() };
+  topSubmit.classList.remove("hidden");
+  renderTest();
+}
+function answeredCount() { return S.ids.filter(id => isAnswered(byId(id), S.ans[id])).length; }
+function updateProgress() {
+  const n = answeredCount();
+  $("#pbar").style.width = (n / S.ids.length * 100) + "%";
+  $("#ptext").textContent = `Đã làm ${n}/${S.ids.length}`;
+  app.querySelectorAll(".grid button").forEach((b, k) => b.classList.toggle("done", isAnswered(byId(S.ids[k]), S.ans[S.ids[k]])));
+}
+function renderTest() {
+  const q = byId(S.ids[S.i]);
+  const last = S.i === S.ids.length - 1;
+  app.innerHTML = `
+    <div class="prog"><span id="ptext"></span><div class="bar"><i id="pbar"></i></div></div>
+    <div class="card">
+      <div class="qhead"><span class="topic">${TOPICS[q.t]}</span><span>Câu ${S.i + 1}/${S.ids.length}</span></div>
+      <h2 class="qtext"><span class="qn">Câu ${S.i + 1}.</span> ${esc(q.text)}</h2>
+      <div id="body"></div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" id="prev" ${S.i === 0 ? "disabled" : ""}>← Câu trước</button>
+      ${last ? `<button class="btn orange" id="sub" style="flex:1">✅ Nộp bài</button>`
+             : `<button class="btn primary" id="next">Câu tiếp →</button>`}
+    </div>
+    <div class="grid">${S.ids.map((id, k) => `<button data-k="${k}" class="${k === S.i ? "cur" : ""}">${k + 1}</button>`).join("")}</div>`;
+  renderBody(q, $("#body"), { store: S.ans, perm: S.perms[q.id], onChange: updateProgress,
+    onEnter: () => { if (!last) { S.i++; renderTest(); } } });
+  updateProgress();
+  $("#prev").onclick = () => { S.i--; renderTest(); };
+  if (last) $("#sub").onclick = askSubmit; else $("#next").onclick = () => { S.i++; renderTest(); };
+  app.querySelectorAll(".grid button").forEach(b => b.onclick = () => { S.i = +b.dataset.k; renderTest(); });
+  window.scrollTo(0, 0);
+}
+function confirmModal(html, yesText, onYes, noText = "Làm tiếp") {
+  $("#modalText").innerHTML = html;
+  $("#modalYes").textContent = yesText;
+  $("#modalNo").textContent = noText;
+  const close = () => $("#modal").classList.add("hidden");
+  $("#modalYes").onclick = () => { close(); onYes(); };
+  $("#modalNo").onclick = close;
+  $("#modal").classList.remove("hidden");
+}
+function askSubmit() {
+  const left = S.ids.length - answeredCount();
+  confirmModal(left
+    ? `Em còn <b>${left} câu</b> chưa làm.<br>Em có chắc muốn nộp bài không?`
+    : `Em đã làm hết ${S.ids.length} câu.<br>Nộp bài để xem điểm nhé!`, "Nộp bài", showResult);
+}
+topSubmit.onclick = askSubmit;
+
+/* ===================== THỐNG KÊ (localStorage) ===================== */
+const STATS_KEY = "th3-stats";
+function loadStats() {
+  try { const s = JSON.parse(localStorage.getItem(STATS_KEY)); if (s && s.attempts && s.perQ) return s; } catch {}
+  return { attempts: [], perQ: {} };
+}
+function recordStats(results, right, mins, name) {
+  const st = loadStats();
+  st.attempts.push({ at: Date.now(), right, total: results.length, mins, name });
+  results.forEach(r => {
+    const p = st.perQ[r.q.id] || (st.perQ[r.q.id] = { done: 0, wrong: 0 });
+    p.done++; if (!r.ok) p.wrong++;
+  });
+  localStorage.setItem(STATS_KEY, JSON.stringify(st));
+}
+const scoreOf = a => a.right / a.total * 10;
+const fmtDate = ts => new Date(ts).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+function showStats() {
+  S = { screen: "stats" };
+  topSubmit.classList.add("hidden");
+  const st = loadStats();
+  const n = st.attempts.length;
+  if (!n) {
+    app.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:52px">📊</div>
+      <h2>Chưa có thống kê</h2><p class="muted">Em hãy làm bài kiểm tra, kết quả sẽ được lưu lại ở đây.</p>
+      <button class="btn primary" id="goT" style="flex:none">📝 Làm bài kiểm tra</button></div>`;
+    $("#goT").onclick = () => startTest(localStorage.getItem("th3-shuf") !== "0");
+    return;
+  }
+  const perfect = st.attempts.filter(a => a.right === a.total).length;
+  const avg = st.attempts.reduce((s, a) => s + scoreOf(a), 0) / n;
+  const best = Math.max(...st.attempts.map(scoreOf));
+  const hard = Q.map(q => ({ q, ...(st.perQ[q.id] || { done: 0, wrong: 0 }) }))
+    .filter(x => x.wrong > 0)
+    .sort((a, b) => b.wrong / b.done - a.wrong / a.done || b.wrong - a.wrong);
+  const never = Q.filter(q => (st.perQ[q.id]?.done || 0) > 0 && !st.perQ[q.id].wrong).length;
+  const recent = st.attempts.slice(-15).reverse();
+  const last = st.attempts.slice(-10);
+
+  app.innerHTML = `
+    <h2 style="margin:0 0 12px">📊 Thống kê học tập</h2>
+    <div class="stats">
+      <div class="stat"><b>${n}</b><span>lần làm bài</span></div>
+      <div class="stat gold"><b>${perfect}</b><span>lần đúng hết 20/20 🏆</span></div>
+      <div class="stat"><b>${fmt(avg)}</b><span>điểm trung bình</span></div>
+      <div class="stat"><b>${fmt(best)}</b><span>điểm cao nhất</span></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 10px">📈 Điểm ${last.length} lần gần nhất</h3>
+      <div class="chart">${last.map(a => {
+        const s = scoreOf(a);
+        const c = s >= 9 ? "var(--green)" : s >= 7 ? "var(--blue)" : s >= 5 ? "var(--orange)" : "var(--red)";
+        return `<div class="col" title="${fmtDate(a.at)}"><small>${fmt(s)}</small><i style="height:${Math.max(4, s * 10)}%;background:${c}"></i></div>`;
+      }).join("")}</div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 4px">❗ Câu hay làm sai</h3>
+      ${hard.length ? `<p class="muted" style="margin:0 0 10px;font-size:15px">Xếp theo tỉ lệ sai, cao nhất ở trên. ${never ? `Có ${never} câu em chưa sai lần nào 👏` : ""}</p>
+        <div class="hard">${hard.map(x => {
+          const pct = Math.round(x.wrong / x.done * 100);
+          return `<div class="hrow"><div class="htext"><b>Câu ${x.q.id}.</b> ${esc(x.q.text)}</div>
+            <div class="hbar"><i style="width:${pct}%"></i></div>
+            <div class="hnum">Sai ${x.wrong}/${x.done} lần (${pct}%)</div></div>`;
+        }).join("")}</div>
+        <div class="actions" style="margin-bottom:0"><button class="btn green" id="studyHard">📖 Ôn ${Math.min(hard.length, 10)} câu hay sai nhất</button></div>`
+      : `<p>🎉 Tuyệt vời! Em chưa làm sai câu nào.</p>`}
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin:0 0 10px">🕘 Lịch sử làm bài</h3>
+      <table class="hist"><thead><tr><th>Thời gian</th><th>Tên</th><th>Đúng</th><th>Điểm</th></tr></thead><tbody>
+      ${recent.map(a => `<tr><td>${fmtDate(a.at)}</td><td>${esc(a.name || "–")}</td><td>${a.right}/${a.total}${a.right === a.total ? " 🏆" : ""}</td><td><b>${fmt(scoreOf(a))}</b></td></tr>`).join("")}
+      </tbody></table>
+      ${n > recent.length ? `<p class="muted" style="font-size:14px">Đang hiện ${recent.length}/${n} lần gần nhất.</p>` : ""}
+    </div>
+
+    <div class="actions"><button class="btn ghost" id="resetStats">🗑️ Xoá thống kê</button></div>`;
+
+  if (hard.length) $("#studyHard").onclick = () => startStudy(hard.slice(0, 10).map(x => x.q.id));
+  $("#resetStats").onclick = () => confirmModal("Xoá toàn bộ thống kê và điểm cao nhất?<br><b>Không thể khôi phục.</b>", "Xoá", () => {
+    localStorage.removeItem(STATS_KEY); localStorage.removeItem("th3-best"); showStats();
+  }, "Huỷ");
+  window.scrollTo(0, 0);
+}
+
+/* ===================== KẾT QUẢ ===================== */
+function showResult() {
+  topSubmit.classList.add("hidden");
+  const results = S.ids.map((id, k) => ({ k, q: byId(id), a: S.ans[id], ok: isCorrect(byId(id), S.ans[id]) }));
+  const right = results.filter(r => r.ok).length;
+  const score = right / results.length * 10;
+  const mins = Math.max(1, Math.round((Date.now() - S.start) / 60000));
+  const name = localStorage.getItem("th3-name") || "";
+  const best = getBest();
+  if (!best || score > best.score) {
+    localStorage.setItem("th3-best", JSON.stringify({ score, name, date: new Date().toLocaleDateString("vi-VN") }));
+  }
+  recordStats(results, right, mins, name);
+  const [msg, color] = score >= 9 ? ["Xuất sắc! 🌟", "#16a34a"] : score >= 7 ? ["Giỏi lắm! 👍", "#2563eb"]
+    : score >= 5 ? ["Khá rồi! Cố thêm nhé 💪", "#f59e0b"] : ["Em ôn lại rồi thử lần nữa nhé 📖", "#dc2626"];
+  const wrongIds = results.filter(r => !r.ok).map(r => r.q.id).sort((a, b) => a - b);
+  const store = S.ans, perms = S.perms;
+  S = { screen: "result", onlyWrong: false };
+
+  app.innerHTML = `
+    <div class="card score">
+      ${name ? `<div class="muted">Bài làm của <b style="color:var(--ink)">${esc(name)}</b></div>` : ""}
+      <div class="ring" style="--p:${score * 10};--c:${color}"><div><b>${fmt(score)}</b><small>điểm / 10</small></div></div>
+      <div class="msg" style="color:${color}">${msg}</div>
+      <div class="muted">Đúng <b>${right}/${results.length}</b> câu · khoảng ${mins} phút</div>
+      <div class="grid">${results.map(r => `<button class="${r.ok ? "right" : "wrong"}" data-k="${r.k}">${r.k + 1}</button>`).join("")}</div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="again" style="flex:none">🔄 Làm lại bài</button>
+      ${wrongIds.length ? `<button class="btn green" id="studyWrong">📖 Ôn lại ${wrongIds.length} câu sai</button>` : ""}
+      <button class="btn ghost" id="toggle">${wrongIds.length ? "Chỉ xem câu sai" : "Xem lại bài"}</button>
+    </div>
+    <div class="review" id="review"></div>`;
+
+  const review = $("#review");
+  const drawReview = () => {
+    review.innerHTML = "";
+    results.filter(r => !S.onlyWrong || !r.ok).forEach(r => {
+      const c = document.createElement("div");
+      c.className = "card" + (r.ok ? "" : " bad");
+      c.id = "r" + r.k;
+      c.innerHTML = `<div class="qhead"><span class="topic">${TOPICS[r.q.t]}</span><span>${r.ok ? "✅ Đúng" : "❌ Sai"}</span></div>
+        <h2 class="qtext"><span class="qn">Câu ${r.k + 1}.</span> ${esc(r.q.text)}</h2><div class="b"></div>${feedbackHTML(r.q, r.a)}`;
+      renderBody(r.q, c.querySelector(".b"), { store, perm: perms[r.q.id], locked: true, reveal: true });
+      review.appendChild(c);
+    });
+  };
+  drawReview();
+  $("#again").onclick = () => startTest(localStorage.getItem("th3-shuf") !== "0");
+  if (wrongIds.length) $("#studyWrong").onclick = () => startStudy(wrongIds);
+  $("#toggle").onclick = e => {
+    S.onlyWrong = !S.onlyWrong && wrongIds.length > 0;
+    e.target.textContent = S.onlyWrong ? "Xem tất cả câu" : "Chỉ xem câu sai";
+    drawReview();
+  };
+  app.querySelectorAll(".score .grid button").forEach(b => b.onclick = () => {
+    if (S.onlyWrong) { S.onlyWrong = false; $("#toggle").textContent = "Chỉ xem câu sai"; drawReview(); }
+    $("#r" + b.dataset.k).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  window.scrollTo(0, 0);
+}
+
+/* ===================== KHỞI ĐỘNG ===================== */
+$("#homeBtn").onclick = () => {
+  if (S.screen === "test" && answeredCount() > 0)
+    confirmModal("Em đang làm bài. Về trang chủ sẽ <b>mất bài đang làm</b>.", "Về trang chủ", home);
+  else home();
+};
+window.addEventListener("beforeunload", e => { if (S.screen === "test" && answeredCount() > 0) { e.preventDefault(); e.returnValue = ""; } });
+home();
+</script>
+</body>
+</html>
